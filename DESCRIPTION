@@ -1,0 +1,30 @@
+Package: empressirelanddata
+Type: Project
+Title: Reproducible Curation of an Empress of Ireland Pedagogical Dataset
+Version: 0.1.0
+Authors@R: person("Empress of Ireland", "Curation Project", role = c("aut", "cre"))
+Description: Scripts, metadata, and validation documents for a traceable
+    pedagogical dataset about passengers and crew aboard RMS Empress of Ireland.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.2.0)
+Imports:
+    cli,
+    digest,
+    dplyr,
+    fs,
+    glue,
+    janitor,
+    lubridate,
+    pdftools,
+    purrr,
+    readr,
+    rvest,
+    stringr,
+    tibble,
+    tidyr,
+    xml2
+Suggests:
+    knitr,
+    quarto,
+    rmarkdown

@@ -1,0 +1,11 @@
+dimension,category,total,survived,deaths,source_id,source_reference,comparison_rule,notes
+all,all,1477,465,1012,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17; 1057 passengers + 420 crew",exact,"The isolated “1,417” in Q17 is treated as a documented transcription/report typo, not silently propagated."
+person_type,passenger,1057,217,840,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17",exact,
+person_type,crew,420,248,172,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17",exact,Final report; early hearing figure 246 was explicitly provisional.
+passenger_class,first,87,36,51,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17",exact,
+passenger_class,second,253,48,205,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17",exact,
+passenger_class,third,717,133,584,titanic_inquiry_final_part_vi,"Part VI, Q1 and Q17",exact,
+historical_demographic,adult_male_passenger,609,172,437,titanic_inquiry_final_part_vi,"Part VI, Q17",manual_definition_review,Historical adult/child definition must be established before comparison to derived age_group.
+historical_demographic,adult_female_passenger,310,41,269,titanic_inquiry_final_part_vi,"Part VI, Q17",manual_definition_review,Historical adult/child definition must be established before comparison to derived age_group.
+historical_demographic,male_child_passenger,65,1,64,titanic_inquiry_final_part_vi,"Part VI, Q17",manual_definition_review,Do not infer historical child status solely from the pedagogical age_group cutoffs.
+historical_demographic,female_child_passenger,73,3,70,titanic_inquiry_final_part_vi,"Part VI, Q17",manual_definition_review,Do not infer historical child status solely from the pedagogical age_group cutoffs.

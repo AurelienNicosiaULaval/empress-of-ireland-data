@@ -1,0 +1,219 @@
+---
+title: "Validation du jeu de données RMS Empress of Ireland"
+subtitle: "Contrôles reproductibles sans ajustement forcé des totaux"
+date: last-modified
+lang: fr
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+execute:
+  echo: true
+  warning: true
+  message: false
+---
+
+```{r}
+#| label: setup
+required <- c("dplyr", "readr", "tidyr", "stringr", "tibble", "knitr", "fs", "purrr")
+missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
+if (length(missing) > 0) stop("Paquets manquants: ", paste(missing, collapse = ", "))
+
+find_project_root <- function(start = getwd()) {
+  current <- normalizePath(start, mustWork = TRUE)
+  repeat {
+    if (file.exists(file.path(current, "DESCRIPTION"))) return(current)
+    parent <- dirname(current)
+    if (identical(parent, current)) stop("Racine du projet introuvable.")
+    current <- parent
+  }
+}
+root <- find_project_root()
+clean_path <- file.path(root, "data_clean", "empress_of_ireland.csv")
+official_path <- file.path(root, "references", "official_totals.csv")
+issues_path <- file.path(root, "data_clean", "validation_issues.csv")
+uncertain_path <- file.path(root, "data_clean", "validation_uncertain_values.csv")
+unparsed_path <- file.path(root, "data_intermediate", "unparsed_records.csv")
+duplicates_path <- file.path(root, "data_intermediate", "duplicate_candidates.csv")
+
+read_optional <- function(path, columns = character()) {
+  if (!file.exists(path)) {
+    out <- stats::setNames(rep(list(character()), length(columns)), columns)
+    return(tibble::as_tibble(out))
+  }
+  readr::read_csv(path, show_col_types = FALSE, na = c("", "NA"))
+}
+
+people <- readr::read_csv(clean_path, show_col_types = FALSE, na = c("", "NA"))
+character_columns <- setdiff(
+  names(people),
+  c("age", "survived", "salvation_army_member", "provenance_complete")
+)
+people <- people |>
+  dplyr::mutate(
+    dplyr::across(dplyr::all_of(character_columns), as.character),
+    age = suppressWarnings(as.numeric(age)),
+    survived = suppressWarnings(as.integer(survived)),
+    salvation_army_member = as.logical(salvation_army_member),
+    provenance_complete = as.logical(provenance_complete)
+  )
+official <- readr::read_csv(official_path, show_col_types = FALSE, na = c("", "NA"))
+issues <- read_optional(issues_path, c("issue_type", "person_id", "source_record_locator", "details"))
+uncertain <- read_optional(uncertain_path, c("person_id", "data_quality_flag"))
+unparsed <- read_optional(unparsed_path, c("source_id", "source_record_locator", "text_raw", "reason"))
+duplicate_candidates <- read_optional(duplicates_path, c("candidate_group_key", "entity_key", "name", "reason"))
+```
+
+# Portée du rapport
+
+Ce rapport décrit ce qui se trouve effectivement dans le CSV. Il ne force jamais les comptes à égaler les totaux officiels. Une différence peut indiquer une collecte incomplète, un statut inconnu, une entrée groupée non séparée, un doublon, une convention différente ou une erreur de transcription.
+
+```{r}
+#| label: headline-counts
+headline <- tibble::tibble(
+  indicateur = c("Personnes", "Passagers", "Équipage", "Survivants", "Décès", "Survie inconnue"),
+  n = c(
+    nrow(people),
+    sum(people$person_type == "passenger", na.rm = TRUE),
+    sum(people$person_type == "crew", na.rm = TRUE),
+    sum(people$survived == 1, na.rm = TRUE),
+    sum(people$survived == 0, na.rm = TRUE),
+    sum(is.na(people$survived))
+  )
+)
+knitr::kable(headline)
+```
+
+# Comptes par classe
+
+```{r}
+#| label: by-class
+people |>
+  dplyr::mutate(passenger_class = dplyr::coalesce(passenger_class, "NA")) |>
+  dplyr::count(passenger_class, survived, name = "n", .drop = FALSE) |>
+  tidyr::pivot_wider(names_from = survived, values_from = n, values_fill = 0) |>
+  knitr::kable()
+```
+
+# Comptes par sexe
+
+```{r}
+#| label: by-sex
+people |>
+  dplyr::mutate(sex = dplyr::coalesce(sex, "NA")) |>
+  dplyr::count(sex, survived, name = "n", .drop = FALSE) |>
+  knitr::kable()
+```
+
+# Comptes par groupe d’âge
+
+```{r}
+#| label: by-age-group
+people |>
+  dplyr::mutate(age_group = dplyr::coalesce(age_group, "NA")) |>
+  dplyr::count(age_group, survived, name = "n", .drop = FALSE) |>
+  knitr::kable()
+```
+
+# Comparaison aux totaux historiques
+
+```{r}
+#| label: official-comparison
+current_counts <- function(dimension, category) {
+  if (dimension == "all") {
+    x <- people
+  } else if (dimension %in% c("person_type", "passenger_class")) {
+    x <- people[!is.na(people[[dimension]]) & people[[dimension]] == category, , drop = FALSE]
+  } else {
+    return(tibble::tibble(
+      current_total = NA_integer_, current_survived = NA_integer_,
+      current_deaths = NA_integer_, comparable = FALSE
+    ))
+  }
+  tibble::tibble(
+    current_total = nrow(x),
+    current_survived = sum(x$survived == 1, na.rm = TRUE),
+    current_deaths = sum(x$survived == 0, na.rm = TRUE),
+    comparable = TRUE
+  )
+}
+
+current_comparison <- purrr::map2_dfr(official$dimension, official$category, current_counts)
+comparison <- dplyr::bind_cols(official, current_comparison) |>
+  dplyr::mutate(
+    difference_total = current_total - total,
+    difference_survived = current_survived - survived,
+    difference_deaths = current_deaths - deaths
+  )
+knitr::kable(comparison)
+```
+
+La ligne officielle « toutes personnes » utilise 1 477, résultat cohérent de 1 057 passagers + 420 membres d’équipage. La transcription de la Part VI contient aussi une occurrence isolée « 1,417 »; cette divergence reste documentée.
+
+# Contrôles structurels
+
+```{r}
+#| label: structural-checks
+checks <- tibble::tibble(
+  controle = c(
+    "Identifiants uniques",
+    "Survived dans {0,1,NA}",
+    "Person_type contrôlé",
+    "Passenger_class contrôlée",
+    "Âges dans 0–120 ou NA",
+    "Équipage classé crew",
+    "Provenance complète"
+  ),
+  reussi = c(
+    !anyDuplicated(people$person_id),
+    all(is.na(people$survived) | people$survived %in% c(0, 1)),
+    all(is.na(people$person_type) | people$person_type %in% c("passenger", "crew")),
+    all(is.na(people$passenger_class) | people$passenger_class %in% c("first", "second", "third", "crew", "unknown")),
+    all(is.na(people$age) | (people$age >= 0 & people$age <= 120)),
+    all(people$person_type != "crew" | people$passenger_class == "crew", na.rm = TRUE),
+    all(people$provenance_complete %in% TRUE)
+  )
+)
+knitr::kable(checks)
+```
+
+# Incohérences
+
+```{r}
+#| label: issues
+if (nrow(issues) == 0) {
+  cat("Aucune incohérence structurée enregistrée. Cela ne prouve pas que la curation est complète.")
+} else {
+  knitr::kable(issues)
+}
+```
+
+# Valeurs incertaines
+
+```{r}
+#| label: uncertain
+if (nrow(uncertain) == 0) {
+  cat("Aucune valeur incertaine enregistrée dans la sortie de validation.")
+} else {
+  knitr::kable(uncertain)
+}
+```
+
+# Lignes non analysées et doublons candidats
+
+```{r}
+#| label: unparsed
+cat("Lignes/éléments à revoir :", nrow(unparsed), "\n\n")
+if (nrow(unparsed) > 0) knitr::kable(utils::head(unparsed, 100))
+```
+
+```{r}
+#| label: duplicates
+cat("Candidats de doublons ou homonymes :", nrow(duplicate_candidates), "\n\n")
+if (nrow(duplicate_candidates) > 0) knitr::kable(duplicate_candidates)
+```
+
+# Conclusion de validation
+
+Une publication est prête seulement lorsque les écarts ont une explication documentée, les conventions de survie ont été vérifiées, les entrées groupées sont séparées, les doublons sont résolus et les droits de redistribution sont établis. Un compte égal au total officiel ne suffit pas à prouver l’exactitude ligne par ligne.

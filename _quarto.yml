@@ -1,0 +1,15 @@
+project:
+  type: default
+  output-dir: docs/_site
+
+format:
+  html:
+    toc: true
+    number-sections: true
+    code-fold: true
+    embed-resources: true
+
+execute:
+  echo: true
+  warning: true
+  message: false

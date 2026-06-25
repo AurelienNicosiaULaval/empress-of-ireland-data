@@ -1,5 +1,9 @@
 # Jeu de données pédagogique - RMS *Empress of Ireland*
 
+## Objectif
+
+Ce dépôt fait partie d'une série visant à proposer des versions québécoises de jeux de données populaires en science des données. L'objectif est de fournir des alternatives pédagogiques locales, reproductibles et documentées, construites à partir de données historiques liées au Québec plutôt que de jeux classiques très utilisés comme `Titanic`.
+
 ## Statut
 
 Verdict de faisabilité : faisable avec curation contrôlée. Les sources prioritaires contiennent des listes individuelles, mais aucune source vérifiée ne fournit à elle seule, dans un format directement réutilisable, tous les champs souhaités avec une convention négative de survie suffisamment claire.

@@ -1,113 +1,48 @@
-# Jeu de données pédagogique - RMS *Empress of Ireland*
+# Empress of Ireland : jeu pédagogique et activité R
 
-## Objectif
+Une alternative québécoise au tableau `Titanic` de R, construite à partir des comptes du rapport final de la Commission d'enquête de 1914. La version pédagogique 1.0.0 fournit 24 cellules pour 1 057 passagers, ainsi qu'un tableau distinct de six groupes pour les 420 membres d'équipage. Elle ne reconstitue pas de dossiers individuels.
 
-Ce dépôt fait partie d'une série visant à proposer des versions québécoises de jeux de données populaires en science des données. L'objectif est de fournir des alternatives pédagogiques locales, reproductibles et documentées, construites à partir de données historiques liées au Québec plutôt que de jeux classiques très utilisés comme `Titanic`.
+## Utiliser la trousse
 
-## Statut
+Télécharger `empress-of-ireland-classe-v1.0.0.zip` dans la [version publiée](https://github.com/AurelienNicosiaULaval/empress-of-ireland-data/releases/tag/v1.0.0), l'extraire, puis ouvrir `Empress-of-Ireland.Rproj` dans RStudio. Exécuter `installer-packages.R` une fois avec Internet, puis `R/activity_exploration.R`. L'activité fonctionne ensuite hors ligne. Le fichier HTML de l'activité comporte six exercices corrigés et les résultats; la régression logistique est un prolongement facultatif.
 
-Verdict de faisabilité : faisable avec curation contrôlée. Les sources prioritaires contiennent des listes individuelles, mais aucune source vérifiée ne fournit à elle seule, dans un format directement réutilisable, tous les champs souhaités avec une convention négative de survie suffisamment claire.
+## Tables incluses
 
-Cette version `0.1.0` contient une première curation locale à partir des quatre PDF de National Museums Liverpool. Le fichier `data_clean/empress_of_ireland.csv` contient 1 472 personnes, 452 survivants explicitement marqués par astérisque et 1 020 statuts de survie laissés inconnus. Les décès ne sont pas imputés ligne par ligne, car les comptes extraits des PDF ne concordent pas avec les totaux officiels.
+| Fichier | Unité | Taille |
+|---|---|---|
+| `data_clean/empress_passengers.csv` | Cellule classe × sexe × catégorie d'âge × survie | 24 lignes, 7 colonnes; 1 057 personnes |
+| `data_clean/empress_passenger_groups.csv` | Groupe classe × sexe × catégorie d'âge | 12 lignes, 7 colonnes |
+| `data_clean/empress_crew_groups.csv` | Groupe d'équipage du rapport final | 6 lignes, 5 colonnes; 420 personnes |
+| `data_clean/empress_sources_comparison.csv` | Liste nominative NML comparée au rapport final | 4 lignes, 7 colonnes |
 
-## Principes non négociables
+Le [dictionnaire](DICTIONNAIRE.md) explique les variables, les cellules nulles et les dérivations. Les décès sont obtenus par `total - survivors` dans les groupes du rapport. Le seuil numérique des catégories historiques adulte/enfant n'est pas établi par les pages retenues. Les données ne servent pas à identifier des individus ou à leur attribuer un nom.
 
-- une assertion doit avoir un `source_id`, un localisateur et une empreinte;
-- une valeur inconnue demeure manquante;
-- une valeur déduite garde sa preuve dans une colonne `*_evidence`;
-- `survived = 0` exige un décès explicite ou une convention négative validée;
-- une absence de « Rescued » n’est pas automatiquement un décès;
-- les entrées HTML regroupant plusieurs personnes sont isolées pour curation;
-- les totaux officiels servent de contrôle, jamais de cible à forcer;
-- les fichiers bruts de tiers ne sont pas redistribués par défaut.
+## Sources et vérification
 
-## Sources vérifiées le 25 juin 2026
+Les [trois pages originales](references/inquiry_tables_excerpt.pdf) sont incluses : pages 608, 610 et 611 du [volume numérisé](https://archive.org/details/1915v50i16p21b_1120), soit les pages 1, 2 et 3 de l'extrait. Les transcriptions conservent les points typographiques et les scripts vérifient les marges démographiques de la question 1 contre les groupes de la question 17. La [provenance](references/teaching_sources.json) donne les empreintes SHA-256 et les décisions d'interprétation.
 
-1. Commémoration Empress of Ireland 2014 : quatre pages HTML nominatives; marqueur positif « Rescued »; fonctions de l’équipage; entrées parfois groupées; âge non systématique; copyright explicite.
-2. National Museums Liverpool : quatre PDF nominatifs; extraction locale effectuée avec `pdftotext`; 1 472 lignes structurées; âges pour une partie des passagers; positions pour l’équipage; l’astérisque indique des survivants explicites. Les comptes extraits diffèrent des totaux officiels, donc les absences d’astérisque restent `NA`.
-3. Bibliothèque et Archives Canada : base et images de listes d’arrivées au Canada, utiles pour l’âge, le sexe, la profession, l’origine et la destination lors d’autres traversées. Le voyage fatal était sortant; cette collection est donc une source de rapprochement généalogique, pas le manifeste direct de la traversée.
-4. Rapport final de l’enquête de 1914 : source primaire pour les totaux. La Part VI donne 1 057 passagers, 420 membres d’équipage et 465 survivants. Une occurrence isolée de « 1,417 » est documentée comme incohérence, car les sous-totaux donnent 1 477.
-5. Parks Canada : contexte institutionnel et total de 1 012 décès; pas de liste nominative.
+Le rapport indique 217 survivants parmi les passagers et 248 parmi l'équipage. La coquille « 1,417 » se trouve déjà sur la page imprimée 610; les sous-totaux donnent 1 477 personnes. La valeur 36 pour les survivants de première classe a été lue dans l'image, car l'OCR produit 30.
 
-Le diagnostic détaillé est dans [`docs/source_assessment.md`](docs/source_assessment.md) et le registre machine dans [`references/source_register.csv`](references/source_register.csv).
+## Reproduire
 
-## Structure
-
-```text
-data_raw/          copies locales inchangées et journal de collecte (non versionnés par défaut)
-data_intermediate/ extractions, assertions, candidats de doublons et curation manuelle
-data_clean/        CSV final, dictionnaire et sorties de validation
-R/                 fonctions et scripts R ordonnés
-scripts/           commandes d’orchestration ou wrappers
-docs/              diagnostic, protocole, stratégie, rapport Quarto et activités
-references/        registre des sources, totaux officiels et références locales
-```
-
-
-## Démarrage en R
+Depuis la racine du dépôt, après installation des packages déclarés :
 
 ```r
-install.packages(c(
-  "cli", "digest", "dplyr", "fs", "glue", "janitor", "lubridate",
-  "pdftools", "purrr", "readr", "rvest", "stringr", "tibble",
-  "tidyr", "xml2", "quarto", "knitr"
-))
+source("R/03_build_teaching_data.R")
+source("scripts/check_teaching_data.R")
+source("R/activity_exploration.R")
 ```
 
-1. Examiner `references/source_register.csv` et les conditions de chaque source.
-2. Télécharger manuellement, lorsque permis, les fichiers dans les chemins `local_path` prévus.
-3. Pour autoriser une source après examen, mettre `terms_checked = TRUE` et, seulement si l’automatisation est permise, `automated_download_allowed = TRUE`.
-4. L’exécution réseau demeure bloquée tant que la variable d’environnement n’est pas explicitement définie :
+La construction des tables pédagogiques ne requiert aucun accès réseau. Le contrôle du corpus nominatif utilise le CSV conservé dans le dépôt. Les rapports Quarto sont `docs/activity_exploration.qmd` et `docs/reconciliation.qmd`; `quarto render` les produit après les contrôles. Les versions de R et des packages utilisées sont consignées dans `references/runtime_versions.csv`.
 
-```r
-Sys.setenv(EMPRESS_ALLOW_NETWORK = "YES")
-source("R/01_collect_empress_sources.R")
-```
+## Corpus nominatif de recherche
 
-Sans cette variable, le script référence les sources, calcule les empreintes des fichiers locaux et extrait les fichiers déjà présents.
+`data_clean/empress_of_ireland.csv` demeure un corpus distinct de 1 472 entrées et 40 colonnes. La correction locale de l'astérisque de George Joshua Metcalfe a été réconciliée avec GitHub : 453 survivants sont marqués et 1 019 statuts restent inconnus. Les titres professionnels ou religieux ne sont plus utilisés seuls pour déduire le sexe. Les rapprochements nominaux et les droits sur les compilations tierces restent à documenter pour les usages qui en dépendent. Les listes NML, leurs PDF et ce CSV nominatif ne sont pas inclus dans la trousse de classe. Les [instructions de curation antérieures](docs/legacy_curation.md) sont conservées pour le travail de recherche; les [limites restantes](docs/manual_work_remaining.md) concernent ce corpus.
 
-5. Copier le modèle de curation lorsque nécessaire :
+## Réutilisation et portée
 
-```r
-file.copy(
-  "data_intermediate/manual_person_records_template.csv",
-  "data_intermediate/manual_person_records.csv"
-)
-```
+Le code et la documentation originale sont sous MIT. Les tables pédagogiques dérivées du rapport dans le domaine public sont mises à disposition sous CC0; voir [DATA_LICENSE.md](DATA_LICENSE.md). Aucune licence sur les compilations nominatives tierces n'est concédée.
 
-Seules les lignes `record_status = approved` sont intégrées.
+Cette ressource décrit les comptes d'un événement historique. Les associations ne démontrent pas des causes et le modèle binomial n'a pas été validé sur d'autres naufrages. L'activité a été exécutée techniquement; son efficacité en classe n'a pas été évaluée.
 
-6. Générer la curation PDF locale, nettoyer et valider :
-
-```r
-system("Rscript scripts/03_curate_nml_pdf_records.R")
-source("R/02_clean_empress_data.R")
-quarto::quarto_render("docs/validation_report.qmd")
-```
-
-## Convention de survie
-
-| Preuve | `survived` |
-|---|---:|
-| « Rescued » explicite | 1 |
-| Astérisque dont la légende « survivors » a été vérifiée | 1 |
-| Décès/victime explicite | 0 |
-| Absence de marqueur dans une source dont la convention négative n’est pas validée | NA |
-| Conflit entre sources | NA + drapeau de conflit |
-
-## Livrables du dépôt
-
-- dictionnaire de 40 variables;
-- registre de 12 sources/sections;
-- diagnostic de faisabilité;
-- stratégie R/Python en neuf étapes;
-- protocole de curation manuelle;
-- scripts `01_collect_empress_sources.R`, `02_clean_empress_data.R` et `scripts/03_curate_nml_pdf_records.R`;
-- totaux officiels et règle de comparaison;
-- rapport Quarto de validation;
-- huit activités pédagogiques;
-- liste explicite du travail manuel restant.
-
-## État d’exécution
-
-Les scripts de collecte locale, de curation PDF, de nettoyage et de rendu Quarto ont été exécutés le 25 juin 2026. Le rapport HTML généré est `docs/_site/docs/validation_report.html`.
+Contribution pédagogique : Aurélien Nicosia, 2026.

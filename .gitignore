@@ -27,3 +27,13 @@ docs/_site/
 
 /.quarto/
 **/*.quarto_ipynb
+
+/output/
+/dist/
+/tmp/
+/outputs/
+/Rplots.pdf
+!data_clean/empress_passengers.csv
+!data_clean/empress_passenger_groups.csv
+!data_clean/empress_crew_groups.csv
+!data_clean/empress_sources_comparison.csv

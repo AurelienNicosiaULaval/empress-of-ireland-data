@@ -1,0 +1,70 @@
+---
+title: "Empress of Ireland : sources, corrections et validation"
+lang: fr
+format:
+  html:
+    embed-resources: true
+    toc: true
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+library(readr)
+library(dplyr)
+library(knitr)
+checks <- read_csv("output/teaching_checks.csv", show_col_types = FALSE)
+comparison <- read_csv("data_clean/empress_sources_comparison.csv", show_col_types = FALSE)
+nominal <- read_csv("data_clean/empress_of_ireland.csv", show_col_types = FALSE)
+```
+
+## Décision d'utilisation
+
+La version pédagogique repose sur les comptes du rapport final : 24 cellules pour 1 057 passagers et six groupes pour 420 membres d'équipage. Les trois pages de référence ont été examinées visuellement. Les décès sont calculés par différence au niveau du groupe. La vérification de toutes les cellules a été réalisée par un seul réviseur, avec recoupement des marges entre les questions 1 et 17; il ne s'agit pas d'une double revue historique indépendante.
+
+Le fichier nominatif du musée conserve un statut de corpus de recherche incomplet. Il n'est pas utilisé pour une régression de survie : il ne contient actuellement aucun décès documenté individuellement. Les tables pédagogiques n'ont pas été développées en faux dossiers individuels.
+
+## Réconciliation des copies
+
+La version GitHub initiale contenait 452 survivants marqués. La copie locale comportait une correction du 2 juillet 2026 portant sur George Joshua Metcalfe. La page 5 du PDF de l'équipage place son astérisque à l'intérieur du champ nom. La correction a été revue sur l'image originale et conservée : le corpus a maintenant 453 survivants marqués et 1 019 statuts inconnus, pour les mêmes 1 472 identifiants. Le parseur reconnaît l'astérisque dans le champ nom de l'équipage, sans l'étendre aux autres champs.
+
+Les titres professionnels ou religieux comme Dr, Rev et Lt-Col ne servent plus à déduire le sexe. Les titres explicitement genrés et la provenance de leur interprétation restent distingués de données archivistiques observées.
+
+```{r}
+kable(comparison)
+```
+
+## Points contrôlés dans le document original
+
+- Page 608 : 1 057 passagers et marges de sexe et d'enfance par classe; 420 membres d'équipage.
+- Pages 610 et 611 : 217 survivants parmi les passagers, avec les comptes par groupe; 248 survivants parmi l'équipage.
+- Page 610 : l'incohérence « 1,417 » est déjà dans le document imprimé; les sous-totaux concordants donnent 1 477. La valeur correcte du sous-total des survivants de première classe est 36 dans l'image, et non la lecture OCR 30.
+- Les points typographiques dans quatre cellules de la transcription sont interprétés à l'aide des marges et sous-totaux. Le seul groupe démographique vide est celui des garçons de première classe; sa proportion est indéfinie.
+- Les comptes de l'équipage ne permettent pas de reproduire sans hypothèses supplémentaires toutes les dimensions du tableau `Titanic`. L'équipage est donc conservé dans une table distincte.
+
+## Limites du corpus nominatif
+
+```{r}
+kable(tibble(controle = c("Identifiants", "Survie inconnue", "Âge manquant", "Sexe manquant"),
+  nombre = c(nrow(nominal), sum(is.na(nominal$survived)), sum(is.na(nominal$age)), sum(is.na(nominal$sex)))))
+```
+
+Le contrôle existant signale 283 lignes par un critère large de patronyme, initiale et classe; ce ne sont pas 283 doublons confirmés. Dix lignes ont une composante de nom manquante. Les identifiants distincts sont conservés. Les rapprochements individuels, affiliations, familles et compléments généalogiques restent à documenter avant tout usage qui en dépend.
+
+Ces limites affectent le corpus nominatif, pas la reconstruction arithmétique des tableaux du rapport final. L'accord avec les marges prouve la cohérence de notre transcription avec cette source; il ne prouve pas l'exhaustivité historique de l'enquête.
+
+## Contrôles exécutés
+
+```{r}
+kable(checks, col.names = c("Contrôle", "Réussi"))
+```
+
+Les scripts de construction et d'activité s'exécutent depuis les fichiers inclus. La régression sur les comptes regroupés donne les mêmes coefficients que la régression pondérée par les fréquences. Ce contrôle vérifie le traitement des effectifs; il ne constitue pas une validation prédictive externe.
+
+## Provenance
+
+La source est la Commission d'enquête de 1914, rapport final publié dans les documents de la session de 1915, no 21b. [Volume numérisé](https://archive.org/details/1915v50i16p21b_1120). Les pages 608, 610 et 611 sont incluses dans `references/inquiry_tables_excerpt.pdf`. Le téléchargement complet, l'extrait et les transcriptions ont des empreintes SHA-256 dans `references/teaching_sources.json`. La [notice du scan](https://commons.wikimedia.org/wiki/File:Report_and_evidence_in_connection_with_the_Royal_Commission_appointed_to_investigate_the_disaster_of_the_Empress_of_Ireland_(IA_1915v50i16p21b_1120).pdf) identifie cette publication comme domaine public.
+
+Les notices des PDF NML et leurs conditions sont conservées séparément. Aucune licence ouverte sur leurs compilations nominatives n'est affirmée. Les listes et le CSV nominatif ne sont pas inclus dans la trousse destinée à Données bleues.

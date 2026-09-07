@@ -1,0 +1,114 @@
+{
+  "source_id": "canada_inquiry_1914",
+  "source_title": "Report and evidence of the Commission of Inquiry into the loss of the British steamship Empress of Ireland",
+  "report_year": 1914,
+  "sessional_paper_year": 1915,
+  "source_url": "https://archive.org/details/1915v50i16p21b_1120",
+  "download_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Report_and_evidence_in_connection_with_the_Royal_Commission_appointed_to_investigate_the_disaster_of_the_Empress_of_Ireland_%28IA_1915v50i16p21b_1120%29.pdf",
+  "source_pages": [
+    608,
+    610,
+    611
+  ],
+  "excerpt_pdf_pages": {
+    "1": 608,
+    "2": 610,
+    "3": 611
+  },
+  "checked_on": "2026-09-07",
+  "verification": "Visual comparison of every transcribed table cell against the original scanned pages, plus independent demographic margins from Q1. One reviewer; no independent historical reconstruction claimed.",
+  "known_source_issue": "The printed page 610 itself says 1,417, inconsistent with 1,057 passengers plus 420 crew. The scanned first-class survivors subtotal is 36; OCR misreads it as 30.",
+  "files": [
+    {
+      "path": "data_raw/inquiry_1914_scan.pdf",
+      "bytes": 54847149,
+      "sha256": "5411a8a06d76f12444b1ed960aa4e97e404518d9eab46df0c46a627015472515"
+    },
+    {
+      "path": "references/inquiry_tables_excerpt.pdf",
+      "bytes": 445458,
+      "sha256": "824c555ac990aa5d4fee167f480c90fd44a8e4f02ac65b1190163adda6d47a92"
+    },
+    {
+      "path": "references/inquiry_passenger_counts.csv",
+      "bytes": 405,
+      "sha256": "2121b4f3275be1dcc07155286df2d3fa025a2be4ecc43585ec1ee6ed60671b30"
+    },
+    {
+      "path": "references/inquiry_crew_counts.csv",
+      "bytes": 214,
+      "sha256": "d71a52e896efbb9acb1a37f9a5dfeb1e1859b3f9954f695c22a3af1a1e79a482"
+    },
+    {
+      "path": "references/inquiry_q1_margins.csv",
+      "bytes": 173,
+      "sha256": "410941d1e7bdf3d283683449e57eb9a06f988b27a400b04fa90e9ccca8583d4e"
+    }
+  ],
+  "nominal_source_copies": [
+    {
+      "path": "data_raw/empress2014_first_class.html",
+      "source_id": "empress2014_first_html",
+      "source_url": "https://www.empress2014.ca/seclangen/listepsc1.html",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "669dd3ef08e635be99e24663c31fdcc1b63a891bbaf03592e8b4cc83c83118de"
+    },
+    {
+      "path": "data_raw/empress2014_second_class.html",
+      "source_id": "empress2014_second_html",
+      "source_url": "https://www.empress2014.ca/seclangen/listepsc2.html",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "9ff40629a01067c5bf20cb996881c573703d68a25762d8ef1908cc7139e97abe"
+    },
+    {
+      "path": "data_raw/empress2014_third_class.html",
+      "source_id": "empress2014_third_html",
+      "source_url": "https://www.empress2014.ca/seclangen/listepsc3.html",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "0779ea1e3c6e2ec83a220e0424835041c1a935af504cb31e04490d340d96ac4f"
+    },
+    {
+      "path": "data_raw/empress2014_crew.html",
+      "source_id": "empress2014_crew_html",
+      "source_url": "https://www.empress2014.ca/seclangen/listepseq.html",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "e5b3246fb80758124024eef0626169441d44e602d168138fbc190b02bb9f03d9"
+    },
+    {
+      "path": "data_raw/First-class-passengers-Empress-of-Ireland.pdf",
+      "source_id": "nml_first_pdf",
+      "source_url": "https://images.liverpoolmuseums.org.uk/2020-05/First-class-passengers-Empress-of-Ireland.pdf",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "fb99894f602ac4a7ae7ec87c886c2766291a7e313b9b7c980bd86003ffa1cc5b"
+    },
+    {
+      "path": "data_raw/Second-class-passengers-Empress-of-Ireland.pdf",
+      "source_id": "nml_second_pdf",
+      "source_url": "https://images.liverpoolmuseums.org.uk/2020-05/Second-class-passengers-Empress-of-Ireland.pdf",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "68fe219390cad6698eda8fe4d4f44c4b32e400e6522b4e914bb4f8ddcb69cb64"
+    },
+    {
+      "path": "data_raw/Third-class-passengers-Empress-of-Ireland.pdf",
+      "source_id": "nml_third_pdf",
+      "source_url": "https://images.liverpoolmuseums.org.uk/2020-05/Third-class-passengers-Empress-of-Ireland.pdf",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "abde40671c7886dc08f8242cbc8e3736c290878a410933d5129bd377cb236301"
+    },
+    {
+      "path": "data_raw/crew-list.pdf",
+      "source_id": "nml_crew_pdf",
+      "source_url": "https://images.liverpoolmuseums.org.uk/2020-05/crew-list.pdf",
+      "original_access_date": "2026-06-25",
+      "rechecked_on": "2026-09-07",
+      "sha256": "156cd9f49cd8f62bf19cbb7a52fab90ae4b8bcaf0db508938fe30a048925f61e"
+    }
+  ]
+}

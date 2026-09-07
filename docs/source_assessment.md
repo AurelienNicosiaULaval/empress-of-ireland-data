@@ -1,4 +1,6 @@
-# Diagnostic de faisabilité
+# Diagnostic de faisabilité du corpus nominatif
+
+Mise à jour du 7 septembre 2026 : le corpus nominatif reste incomplet. La version pédagogique publiée repose désormais sur les comptes du rapport final, vérifiés visuellement aux pages 608, 610 et 611. Voir `reconciliation.qmd`. Les limites ci-dessous concernent les rapprochements individuels, pas les tableaux regroupés livrés.
 
 Conclusion : faisable avec curation contrôlée. La couverture nominative est suffisamment large pour construire un jeu analogue à Titanic, mais les variables âge, sexe, famille, groupe de voyage et survie négative exigent une combinaison de sources, une transcription contrôlée et des preuves ligne par ligne.
 
@@ -15,7 +17,7 @@ Conclusion : faisable avec curation contrôlée. La couverture nominative est su
 ## Champs réellement atteignables
 
 - Noms, type et classe : 1 472 lignes sont disponibles depuis les PDF NML; la couverture officielle de 1 477 personnes n’est pas encore atteinte.
-- Survie positive : 452 survivants sont explicitement marqués par astérisque dans les PDF extraits.
+- Survie positive : 453 survivants sont explicitement marqués par astérisque dans les PDF extraits.
 - Survie négative : ne doit pas être créée par simple absence avant validation de l’exhaustivité et de la convention de chaque liste.
 - Âge : disponible pour une part importante des passagers dans les PDF NML; absent pour une grande partie de l’équipage.
 - Sexe : peut venir d’un champ archivistique ou d’un titre explicitement genré; sinon `NA`.

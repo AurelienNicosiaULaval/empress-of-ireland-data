@@ -1,16 +1,7 @@
-# Huit activités pédagogiques
+# Activité et prolongements
 
-| # | Activité | Niveau conseillé | Produit attendu |
-|---:|---|---|---|
-| 1 | Exploration descriptive des valeurs manquantes, distributions et taux de survie | STT-1100 / cours R | Résumé reproductible et graphiques simples |
-| 2 | Tableau croisé classe × survie, avec dénominateurs et inconnus explicites | STT-1100 | Tableau de contingence, proportions et commentaire |
-| 3 | Test du khi carré classe × survie, conditions d’application et analyse des résidus | STT-2200 | Test, tailles d’effet et limites dues aux données manquantes |
-| 4 | Régression logistique de survie avec classe, sexe, âge et type de personne | STT-2200 / science des données | Modèle, diagnostics, probabilités prédites et analyse de sensibilité |
-| 5 | Visualisation de données historiques avec annotation des inconnus et provenance | Cours R / science des données | Tableau de bord ou récit graphique sans effacer l’incertitude |
-| 6 | Comparaison méthodique avec Titanic : variables, taux, contexte et biais de source | STT-2200 / science des données | Analyse comparative harmonisée et critique des différences de définition |
-| 7 | Discussion sur les biais : survivants mieux documentés, titres genrés, archives migratoires et groupes sociaux | Tous niveaux; idéal STT-2200 | Note critique structurée et matrice de biais |
-| 8 | Projet complet de nettoyage reproductible, revue de provenance et rapport Quarto | Projet avancé / science des données | Pull request, tests, journal de décisions et version publiée |
+L'activité livrée est `activity_exploration.qmd` : six exercices corrigés sur les effectifs, les proportions, les tableaux croisés, les dénominateurs, les cellules nulles et la portée des données. Elle comporte trois graphiques et deux prolongements facultatifs, la régression binomiale sur les comptes et la comparaison des sources.
 
-## Précautions d’enseignement
+Le script complet est `../R/activity_exploration.R`. Le point d'arrêt étudiant est explicite. La durée de 60 à 90 minutes est indicative; l'activité n'a pas été testée en classe.
 
-Toujours afficher le nombre de statuts inconnus, distinguer association et causalité, ne pas présenter une valeur déduite comme observée, et comparer les modèles avec et sans lignes incomplètes. La divergence entre les chiffres provisoires et finaux de l’enquête est une excellente activité sur la version des données.
+D'autres séances pourraient comparer le format avec `Titanic`, explorer les hypothèses d'un modèle log-linéaire ou étudier les rapprochements nominaux. Les familles, affiliations, âges exacts et statuts individuels incomplets ne doivent pas être présentés comme déjà fiabilisés. Les tests d'hypothèse demanderaient une population de référence et une discussion de l'indépendance; le seul fait de disposer de comptes ne justifie pas ces hypothèses.

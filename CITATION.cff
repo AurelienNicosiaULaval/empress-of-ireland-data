@@ -2,19 +2,19 @@ cff-version: 1.2.0
 message: "Veuillez citer ce dépôt, sa version et les sources historiques ligne par ligne lorsque vous utilisez le jeu de données."
 title: "Empress of Ireland: dépôt reproductible pour un jeu de données pédagogique"
 type: dataset
-version: 0.1.0
-date-released: 2026-06-25
+version: 1.0.0
+date-released: 2026-09-07
 authors:
   - family-names: "Nicosia"
-    given-names: "Aurelien"
+    given-names: "Aurélien"
 abstract: >-
-  Dépôt de démarrage reproductible pour la curation d’un jeu de données
-  nominatif sur le naufrage du RMS Empress of Ireland. Cette version fournit
-  le schéma, le dictionnaire, les registres de sources, les scripts R et le
-  rapport de validation, mais aucune ligne historique préremplie.
+  Tableaux pédagogiques du rapport final de l'enquête sur l'Empress of Ireland,
+  comprenant les effectifs regroupés des passagers et de l'équipage, les pages
+  originales, des scripts R reproductibles et une activité exploratoire corrigée.
+  Le corpus nominatif incomplet est documenté séparément.
 keywords:
   - Empress of Ireland
   - historical data
   - reproducible research
   - Quebec
-  - survival analysis
+  - categorical data

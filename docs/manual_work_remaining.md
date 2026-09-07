@@ -1,4 +1,6 @@
-# Travail manuel restant avant une version nominative publiable
+# Travail restant pour les usages nominatifs
+
+Ce suivi concerne le corpus nominatif de recherche. La version pédagogique 1.0.0 utilise les tableaux regroupés du rapport final et ne dépend pas de ces enrichissements. La correction de Metcalfe et les pages des comptes finaux ont été vérifiées le 7 septembre 2026.
 
 - [ ] Examiner les conditions d’utilisation et les mentions de copyright des quatre pages Empress 2014.
 - [ ] Demander une autorisation ou retenir une stratégie de simple citation si la redistribution est incertaine.

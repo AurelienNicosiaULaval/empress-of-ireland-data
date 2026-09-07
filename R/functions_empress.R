@@ -267,7 +267,7 @@ derive_age_group <- function(age) {
 derive_sex_from_title <- function(title) {
   key <- normalize_key_text(title)
   dplyr::case_when(
-    key %in% c("mr", "master", "sir", "reverend", "rev", "father") ~ "male",
+    key %in% c("mr", "master", "sir") ~ "male",
     key %in% c("mrs", "miss", "lady", "countess", "baroness", "mme", "mlle", "sister") ~ "female",
     TRUE ~ NA_character_
   )

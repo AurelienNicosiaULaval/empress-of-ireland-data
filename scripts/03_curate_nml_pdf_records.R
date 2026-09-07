@@ -38,7 +38,7 @@ source_specs <- tibble::tribble(
   "nml_first_pdf", "data_raw/First-class-passengers-Empress-of-Ireland.pdf", "First class passengers", "passenger", "first", 87L, 33L,
   "nml_second_pdf", "data_raw/Second-class-passengers-Empress-of-Ireland.pdf", "Second class passengers", "passenger", "second", 254L, 50L,
   "nml_third_pdf", "data_raw/Third-class-passengers-Empress-of-Ireland.pdf", "Third class passengers", "passenger", "third", 713L, 136L,
-  "nml_crew_pdf", "data_raw/crew-list.pdf", "Crew list", "crew", "crew", 418L, 233L
+  "nml_crew_pdf", "data_raw/crew-list.pdf", "Crew list", "crew", "crew", 418L, 234L
 )
 
 missing_files <- source_specs |>
@@ -132,7 +132,7 @@ sex_from_title <- function(title) {
   dplyr::case_when(
     is.na(key) ~ NA_character_,
     stringr::str_detect(key, "\\b(mrs|miss|lady|sister|mme|mlle)\\b") ~ "female",
-    stringr::str_detect(key, "\\b(master|mr|sir|rev|reverend|father|dr|lt col|lieut col)\\b") ~ "male",
+    stringr::str_detect(key, "\\b(master|mr|sir)\\b") ~ "male",
     TRUE ~ NA_character_
   )
 }
@@ -388,25 +388,28 @@ parse_crew_records <- function(lines, spec) {
       passenger_class = spec$passenger_class,
       name_raw = name_text,
       role_or_occupation = role_text,
+      has_survivor_asterisk = stringr::str_detect(name_raw, "\\*"),
+      has_leading_survivor_asterisk = stringr::str_detect(name_raw, "^\\*"),
       survived = dplyr::if_else(
-        stringr::str_detect(name_raw, "^\\*"),
+        has_survivor_asterisk,
         1L,
         NA_integer_
       ),
-      survival_status_raw = dplyr::if_else(
-        stringr::str_detect(name_raw, "^\\*"),
-        "leading_asterisk",
-        "unmarked_in_nml_pdf"
+      survival_status_raw = dplyr::case_when(
+        has_leading_survivor_asterisk ~ "leading_asterisk",
+        has_survivor_asterisk ~ "name_field_asterisk",
+        TRUE ~ "unmarked_in_nml_pdf"
       ),
       survival_evidence = dplyr::if_else(
-        stringr::str_detect(name_raw, "^\\*"),
+        has_survivor_asterisk,
         "nml_pdf_asterisk_legend:survivor",
         NA_character_
       ),
       age_raw = NA_character_,
       age = NA_real_,
       age_evidence = NA_character_
-    )
+    ) |>
+    dplyr::select(-has_survivor_asterisk, -has_leading_survivor_asterisk)
 
   parsed |>
     dplyr::bind_cols(purrr::map_dfr(parsed$name_raw, parse_crew_name)) |>
@@ -483,6 +486,7 @@ records <- records |>
     notes = paste(
       "Parsed from National Museums Liverpool PDF text.",
       "Asterisk legend identifies explicit survivors.",
+      "Crew asterisks are interpreted anywhere in the name field after visual verification of the PDF layout.",
       "Unmarked rows keep survived=NA because PDF-level counts differ from official aggregates."
     ),
     record_status = "approved",
@@ -545,6 +549,15 @@ readr::write_csv(records, output_path, na = "")
 
 readr::write_csv(count_check, fs::path(intermediate_dir, "nml_pdf_count_check.csv"), na = "")
 readr::write_csv(survivor_check, fs::path(intermediate_dir, "nml_pdf_survivor_check.csv"), na = "")
+
+stale_failed_checks <- fs::path(
+  intermediate_dir,
+  c("nml_pdf_count_check_failed.csv", "nml_pdf_survivor_check_failed.csv")
+)
+stale_failed_checks <- stale_failed_checks[fs::file_exists(stale_failed_checks)]
+if (length(stale_failed_checks) > 0L) {
+  fs::file_delete(stale_failed_checks)
+}
 
 cli::cli_alert_success("Wrote {nrow(records)} approved NML PDF curation rows to {output_path}.")
 cli::cli_inform(c(

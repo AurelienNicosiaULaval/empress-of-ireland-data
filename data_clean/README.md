@@ -1,7 +1,5 @@
-# `data_clean/`
+# Tables préparées
 
-- `empress_of_ireland.csv` : table finale; livrée ici sans lignes historiques.
-- `empress_of_ireland_dictionary.csv` : dictionnaire machine.
-- après exécution : sorties `validation_*.csv`.
+La version pédagogique est constituée de `empress_passengers.csv`, `empress_passenger_groups.csv`, `empress_crew_groups.csv` et `empress_sources_comparison.csv`. Voir `../DICTIONNAIRE.md` et `../DATA_LICENSE.md`.
 
-Un fichier propre peut être réécrit seulement par le script de nettoyage; la version précédente est archivée dans `data_clean/.archive/` avant remplacement.
+Le corpus nominatif de recherche `empress_of_ireland.csv` est distinct et incomplet. Son dictionnaire est `empress_of_ireland_dictionary.csv`. Il n'est pas distribué dans la trousse pédagogique et n'est pas joint aux comptes regroupés.

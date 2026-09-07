@@ -1,0 +1,13 @@
+class,sex,age_group,total_printed,saved_printed,source_page
+first,male,adult,49,24,610
+first,female,adult,34,11,610
+first,male,child,...,...,610
+first,female,child,4,1,610
+second,male,adult,114,33,611
+second,female,adult,107,13,611
+second,male,child,11,...,611
+second,female,child,21,2,611
+third,male,adult,446,115,611
+third,female,adult,169,17,611
+third,male,child,54,1,611
+third,female,child,48,...,611

@@ -1,13 +1,17 @@
-# Statut des droits sur les données et les sources
+# Réutilisation des données et des sources
 
-La licence MIT du dépôt couvre le **code original et la documentation originale** du projet. Elle ne concède aucun droit sur les pages HTML, PDF, images, transcriptions, notices ou autres contenus provenant de tiers.
+## Tables de la trousse pédagogique
 
-Le fichier `data_clean/empress_of_ireland.csv` livré dans ce dépôt de démarrage ne contient aucune ligne historique : seulement l’en-tête du schéma. Avant toute redistribution de données nominatives extraites, l’équipe doit :
+Les fichiers `empress_passengers.csv`, `empress_passenger_groups.csv` et `empress_crew_groups.csv` sont une transcription et une transformation de comptes du rapport de la Commission d'enquête de 1914, publié dans les documents de la session de 1915, no 21b. Le document est identifié comme domaine public dans la [notice de la copie numérisée](https://commons.wikimedia.org/wiki/File:Report_and_evidence_in_connection_with_the_Royal_Commission_appointed_to_investigate_the_disaster_of_the_Empress_of_Ireland_(IA_1915v50i16p21b_1120).pdf). Les trois pages fournies en extrait proviennent de ce document. Aucun droit exclusif n'est revendiqué sur ses faits ou son texte.
 
-1. examiner les conditions d’utilisation et mentions de copyright de chaque source;
-2. déterminer si seuls des faits non protégés sont repris ou si la sélection, l’expression ou la structure d’une compilation est reproduite;
-3. citer chaque source et conserver les localisateurs de ligne/page;
-4. demander une autorisation lorsque la situation n’est pas claire;
-5. choisir et documenter séparément une licence pour le jeu de données curé.
+Dans la mesure où des droits peuvent porter sur la préparation originale de ces trois tables, et sur le tableau de comparaison de comptes `empress_sources_comparison.csv`, Aurélien Nicosia les met à disposition sous [CC0 1.0 universel](https://creativecommons.org/publicdomain/zero/1.0/legalcode.fr). La citation du rapport original et de la version du jeu est recommandée pour assurer la traçabilité.
 
-L’accès public ou la possibilité technique de télécharger un fichier ne constitue pas, à lui seul, une licence ouverte. Ce document est une mesure de prudence documentaire et non un avis juridique.
+## Corpus nominatif et compilations tierces
+
+Le fichier de recherche `empress_of_ireland.csv` contient des entrées historiques issues de compilations de National Museums Liverpool. Il n'est pas couvert par la déclaration CC0 ci-dessus. Les pages HTML, PDF, images, notices et compilations de tiers restent soumis à leurs conditions respectives; aucune licence ouverte sur ces compilations n'est affirmée. Le fichier nominatif et les PDF NML ne sont pas inclus dans la trousse pédagogique et ne servent pas à compléter les statuts individuels à partir des comptes du rapport.
+
+La mention ancienne selon laquelle le dépôt ne contenait que des en-têtes était inexacte; elle est corrigée dans cette version.
+
+## Code et documentation
+
+La licence MIT du fichier `LICENSE` couvre le code et la documentation originale du projet. Elle ne concède aucun droit sur les contenus de tiers. Les attributions et localisateurs des sources sont conservés dans le dictionnaire et les registres.
